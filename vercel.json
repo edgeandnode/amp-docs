@@ -7,7 +7,7 @@
       "permanent": true
     },
     {
-      "source": "/docs/:path*",
+      "source": "/docs/(.*)",
       "destination": "https://docs.ampdb.io/",
       "permanent": true
     }
