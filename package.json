@@ -8,8 +8,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.37.6",
-    "@astrojs/starlight-tailwind": "^4.0.2",
     "@graphprotocol/gds-css": "https://pkg.pr.new/graphprotocol/gds/@graphprotocol/gds-css@a511476",
     "astro": "^5.18.0"
   },

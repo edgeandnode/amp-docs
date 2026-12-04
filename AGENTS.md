@@ -25,12 +25,9 @@ pnpm preview
 
 ## Architecture
 
-- **Framework**: Astro static site with Starlight documentation
+- **Framework**: Astro static site deployed on Vercel
 - **Landing Page**: `src/pages/index.astro` - main landing page at `/`
-- **Documentation**: Powered by Astro Starlight at `/docs`
-  - Content in `src/content/docs/`
-  - Configured in `astro.config.ts` with `@astrojs/starlight` integration
-  - Content collections configured in `src/content.config.ts`
+- **Redirects**: `vercel.json` - permanently redirects `/docs` and `/docs/*` to `https://docs.ampdb.io/`
 - **Installer**: `public/install` - shell script that downloads and installs ampup binary
   - Detects platform (Linux/Darwin) and architecture (x86_64/aarch64)
   - Downloads from GitHub releases: `github.com/edgeandnode/ampup/releases/latest`
@@ -38,9 +35,8 @@ pnpm preview
 
 ## Key Components
 
-- `src/pages/index.astro` - Landing page with installation command and link to docs
-- `src/content/docs/docs.md` - Documentation homepage accessible at `/docs`
-- `src/content.config.ts` - Starlight content collections configuration
+- `src/pages/index.astro` - Landing page with installation command and link to `https://docs.ampdb.io/`
+- `vercel.json` - Permanent redirects from `/docs` and `/docs/*` to `https://docs.ampdb.io/`
 - `public/install` - Platform-agnostic installer script that:
   - Performs platform/architecture detection
   - Downloads appropriate ampup binary from GitHub releases
@@ -49,9 +45,6 @@ pnpm preview
 
 ## Documentation
 
-Documentation is built with Astro Starlight and served at `/docs`. To add new documentation pages:
-- Add `.md` files to `src/content/docs/`
-- File paths map to URLs: `src/content/docs/foo.md` → `/docs/foo`
-- Use frontmatter for page metadata (title, description)
+Amp documentation is hosted separately at `https://docs.ampdb.io/`. The former Starlight docs at `/docs` were removed, and `vercel.json` permanently redirects `/docs` and `/docs/*` to `https://docs.ampdb.io/`.
 
 The installer is the primary distribution mechanism referenced in README and served at the ampup.sh domain.
